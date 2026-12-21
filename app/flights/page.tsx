@@ -14,7 +14,6 @@ import {
   Plus,
   Route as RouteIcon,
   ShieldCheck,
-  Star,
 } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
 import Header from "@/components/Header";
@@ -225,15 +224,15 @@ const jsonLd = {
   ],
 };
 
-/* Only facts the business can show: the Trustpilot score the client approved
-   (no review count, see lib/seo.ts), the quote-first booking model, WhatsApp
-   cover and the IATA TIDS registration printed in the footer. No airline
+/* Only facts the business can show: the quote-first booking model, WhatsApp
+   cover, the company registration and the IATA TIDS code printed in the
+   footer. No Trustpilot score (Trustpilot asked us to remove it). No airline
    counts or "real UK agents" claims: neither is evidenced. */
 const STATS = [
-  { value: `${BUSINESS.ratingValue}/5`, label: "Rated Excellent on Trustpilot" },
   { value: "1 price", label: "Total agreed before you pay" },
   { value: "24/7", label: "Help on WhatsApp, day or night" },
   { value: "IATA", label: "TIDS-registered agent · 96239010" },
+  { value: "Ltd", label: `Registered in England & Wales · No. ${BUSINESS.registration}` },
 ];
 
 function CabinCell({ value }: { value: Cell }) {
@@ -333,10 +332,6 @@ export default function FlightsPage() {
 
               <ul className="mt-6 flex flex-wrap gap-3">
                 {[
-                  {
-                    icon: Star,
-                    label: `${BUSINESS.ratingValue}/5 rated Excellent on Trustpilot`,
-                  },
                   { icon: ShieldCheck, label: "Total price agreed before you pay" },
                   { icon: Headset, label: "24/7 on WhatsApp" },
                 ].map(({ icon: Icon, label }) => (

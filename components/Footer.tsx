@@ -1,13 +1,12 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import Image from "next/image";
-import { Building2, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import { Building2, Mail, MapPin, MessageSquareText, Phone, type LucideIcon } from "lucide-react";
 import { BUSINESS } from "@/lib/seo";
 import { FacebookIcon, InstagramIcon, XIcon } from "@/components/SocialIcons";
 import { PHONE_LINK, PORTAL_LOGIN_URL } from "@/lib/links";
 import { BOOKING_DISCLOSURE, COMPANY, COMPANY_LINE, WHATSAPP_NOTE } from "@/lib/legal";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
-import TrustpilotWidget from "@/components/TrustpilotWidget";
 
 /**
  * Registrations and ratings shown as logo badges above the bottom bar
@@ -19,9 +18,10 @@ import TrustpilotWidget from "@/components/TrustpilotWidget";
  *   IATA         "TIDS registered · 96239010". The company holds an IATA
  *                TIDS code, which is not IATA accreditation (MEMORY.md), so
  *                the caption names the registration it really has.
- *   Trustpilot   "Rated Excellent", linked to the live profile. No star
- *                row: five full stars would claim a 5.0 score, and the
- *                profile's isn't (Excellent is Trustpilot's label for it).
+ *   Trustpilot   a plain-text link to the profile: no logo, stars, score
+ *                or "Excellent". Trustpilot asked us (14 Dec 2026) to use
+ *                its brand only through official widgets; see
+ *                components/Reviews.tsx.
  *   Companies    linked to the public register.
  *   ABTA         only once ABTA_MEMBER_NUMBER is set. ABTA's logo is for
  *                members, shown with their membership number; it is
@@ -63,9 +63,9 @@ const ACCREDITATIONS: Accreditation[] = [
     : []),
   {
     name: "Trustpilot",
-    detail: "Rated Excellent · read our reviews",
+    detail: "Read our reviews",
     href: TRUSTPILOT_URL,
-    logo: { src: "/accreditations/trustpilot.png", width: 635, height: 160 },
+    icon: MessageSquareText,
   },
   {
     name: "Companies House",
@@ -260,12 +260,7 @@ export default function Footer() {
                 </span>
               </>
             );
-            const body =
-              a.name === "Trustpilot" ? (
-                <TrustpilotWidget theme="light" fallback={staticBody} />
-              ) : (
-                staticBody
-              );
+            const body = staticBody;
             const box =
               "flex h-full w-full flex-col items-center justify-center rounded-md bg-neutral-000 px-4 py-3 shadow-e1 sm:min-w-[176px]";
             return (

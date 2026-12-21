@@ -7,9 +7,9 @@ import {
   Lightbulb,
   PiggyBank,
   ScrollText,
+  MessageSquareText,
   ShieldCheck,
   Sparkles,
-  Star,
   Users,
 } from "lucide-react";
 import Header from "@/components/Header";
@@ -23,7 +23,6 @@ import {
   SITE_URL,
   TWITTER_BASE,
   UK_DEPARTURES,
-  starBackground,
 } from "@/lib/seo";
 import { COMPANY } from "@/lib/legal";
 
@@ -310,23 +309,17 @@ export default function AboutPage() {
             </div>
 
             <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
-              <div className="card h-full p-8 text-center">
-                <span className="mx-auto flex w-fit gap-1" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <span
-                      key={i}
-                      className="grid h-7 w-7 place-items-center rounded-xs"
-                      style={{ background: starBackground(i, BUSINESS.ratingValue) }}
-                    >
-                      <Star className="h-4 w-4 fill-neutral-000 text-text-on-dark" />
-                    </span>
-                  ))}
+              {/* No score, stars or "Excellent" label: Trustpilot asked us
+                  to remove them (14 Dec 2026, see components/Reviews.tsx).
+                  A plain-text link to the profile is allowed. */}
+              <div className="card h-full p-8">
+                <span className="grid h-12 w-12 place-items-center rounded-md bg-primary-050 text-primary-700">
+                  <MessageSquareText className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <p className="mt-4 t-h3 text-primary-800">
-                  {BUSINESS.ratingValue} out of 5
-                </p>
-                <p className="t-body-sm mt-1 text-text-secondary">
-                  Rated &ldquo;Excellent&rdquo; on Trustpilot
+                <h3 className="t-h3 mt-6 text-primary-800">Reviews you can read in full</h3>
+                <p className="t-body-sm mt-2 text-text-secondary">
+                  Our customers review us on Trustpilot. Read every review
+                  there, unedited, good and bad.
                 </p>
                 <a
                   href={BUSINESS.sameAs[3]}
@@ -335,6 +328,7 @@ export default function AboutPage() {
                   className="mt-4 inline-block t-label-2 text-primary-800 underline decoration-accent-400 decoration-2 underline-offset-2 hover:text-accent-600"
                 >
                   Read our reviews on Trustpilot
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
               <div className="card h-full p-8">

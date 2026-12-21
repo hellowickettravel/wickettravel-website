@@ -44,7 +44,7 @@ export const CONSENT_CATEGORIES: {
     id: "reviews",
     title: "Reviews widget",
     description:
-      "Shows our live Trustpilot rating, loaded from Trustpilot, which may set its own cookies. Without it you see a plain link to our Trustpilot page.",
+      "Shows Trustpilot's official \"Review us on Trustpilot\" widget, loaded from Trustpilot, which may set its own cookies. Without it you see a plain link to our Trustpilot page.",
   },
 ];
 

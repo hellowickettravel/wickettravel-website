@@ -85,8 +85,8 @@ const sections: LegalSection[] = [
     heading: "4. Reviews widget (optional)",
     content: (
       <P>
-        With your consent we show Trustpilot&apos;s official widget, so our
-        rating is always the live one. It loads from Trustpilot&apos;s servers,
+        With your consent we show Trustpilot&apos;s official review
+        invitation widget. It loads from Trustpilot&apos;s servers,
         which may set their own cookies under{" "}
         <LegalLink href="https://legal.trustpilot.com/for-everyone/cookie-policy" external>
           Trustpilot&apos;s cookie policy

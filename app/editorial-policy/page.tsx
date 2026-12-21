@@ -142,23 +142,18 @@ const sections: LegalSection[] = [
     content: (
       <>
         <P>
-          The customer reviews we show come from our public{" "}
+          Our customers review us on our public{" "}
           <LegalLink href={TRUSTPILOT_URL} external>
             Trustpilot profile
           </LegalLink>
-          . We name each reviewer and show their star rating as Trustpilot
-          shows them. Where a review is too long for the page we shorten it,
-          but we never add words to it or change what the reviewer meant, and
-          the full review is always on Trustpilot.
+          . We link to it rather than copying reviews, ratings or stars onto
+          this site, so you always read them in full, as Trustpilot shows
+          them. Any Trustpilot widget on this site is Trustpilot&apos;s own.
         </P>
         <Ul>
           <li>We never write reviews ourselves or ask anyone to write a fake one.</li>
           <li>We never pay for reviews or offer anything in return for a positive one.</li>
           <li>We never report genuine negative reviews to have them taken down.</li>
-          <li>
-            We only show a rating or a number of reviews that matches what
-            Trustpilot shows, and link to it so you can check.
-          </li>
         </Ul>
       </>
     ),

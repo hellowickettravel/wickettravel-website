@@ -206,16 +206,15 @@ const sections: LegalSection[] = [
     content: (
       <>
         <P>
-          The IATA and Trustpilot logos in our footer were supplied by our own
-          team and are trademarks of their owners. We show each one only for
-          what it says next to it:
+          The IATA logo in our footer was supplied by our own team and is a
+          trademark of its owner. We show each logo only for what it says
+          next to it:
         </P>
         <Ul>
           <li>
             IATA: our IATA TIDS registration ({COMPANY.iataTids}). This is a
             travel agent identification code, not IATA accreditation.
           </li>
-          <li>Trustpilot: a link to our public review profile.</li>
           <li>
             ABTA: we only show ABTA&apos;s logo with a membership number, as a
             member. It doesn&apos;t appear while we have none on record.
