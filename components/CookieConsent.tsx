@@ -74,7 +74,7 @@ export default function CookieConsent() {
                 <p className="mt-1 t-body-sm text-text-secondary">
                   We use necessary cookies to make the site work and remember
                   this choice. With your permission we&apos;d also measure how
-                  the site is used and show our live Trustpilot rating. Nothing
+                  the site is used and show Trustpilot&apos;s review invitation. Nothing
                   optional loads until you choose.{" "}
                   <Link
                     href="/cookie-policy"

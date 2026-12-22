@@ -208,9 +208,18 @@ Keyword research uses Google's autocomplete (`suggestqueries.google.com`,
   complaints acknowledged in 2 working days, answered in 14, final within 8
   weeks, director review; visa: full refund before submission, nothing after;
   retention periods in /privacy §8.
-- **Trustpilot:** 4.5 / "Excellent", never a review count (client's
-  instruction), no `aggregateRating`. The official TrustBox renders only
-  with `NEXT_PUBLIC_TRUSTPILOT_BUSINESS_UNIT_ID` set AND reviews consent.
+- **Trustpilot (changed 2026-12-21):** on 14 Dec 2026 Trustpilot's brand
+  team told the business to remove the "unofficial widget, TrustScore, star
+  rating or review count" from the site, or risk a warning and a consumer
+  alert on the profile. So: no score, no stars, no "Excellent", no review
+  count, no copied reviews, no Trustpilot logo, no `aggregateRating`, and
+  nothing styled to look like Trustpilot. Plain-text links to the profile
+  only. The one widget allowed is an official TrustBox from the business
+  account's "Share & promote" section; on the free plan that is the Review
+  Collector (`components/TrustpilotWidget.tsx`), which renders only with
+  `NEXT_PUBLIC_TRUSTPILOT_BUSINESS_UNIT_ID` set AND reviews consent.
+  Showing ratings or reviews again needs a paid plan and its official
+  TrustBox.
 - **Cookie consent:** `lib/consent.ts` + `components/CookieConsent.tsx`.
   Nothing optional loads before consent; GA loads only with
   `NEXT_PUBLIC_GA_ID` + analytics consent. Adding a tool = cookie policy row

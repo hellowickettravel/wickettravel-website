@@ -5,7 +5,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useConsentFor } from "@/components/CookieConsent";
 
 /**
- * Trustpilot's official TrustBox, so the score shown is always the live one.
+ * Trustpilot's official Review Collector TrustBox ("Review us on Trustpilot").
+ * It is the one widget on the free plan, and it shows no score, stars or
+ * review count. Never swap in a hand-made badge: Trustpilot only allows
+ * its brand, ratings and reviews through official widgets (their notice to
+ * us, 14 Dec 2026). A rating TrustBox needs a paid plan.
  *
  * It loads only when BOTH are true:
  *  - NEXT_PUBLIC_TRUSTPILOT_BUSINESS_UNIT_ID is set (find it in Trustpilot
@@ -15,8 +19,8 @@ import { useConsentFor } from "@/components/CookieConsent";
  * Otherwise `fallback` (a plain link to the Trustpilot profile) renders.
  */
 const BUSINESS_UNIT_ID = process.env.NEXT_PUBLIC_TRUSTPILOT_BUSINESS_UNIT_ID;
-/** "Micro Star" TrustBox template — free on every Trustpilot plan. */
-const TEMPLATE_ID = "5419b732fbfb950b10de65e5";
+/** "Review Collector" TrustBox template: free on every Trustpilot plan. */
+const TEMPLATE_ID = "56278e9abfbbba0bdcd568bc";
 
 declare global {
   interface Window {
@@ -55,12 +59,12 @@ export default function TrustpilotWidget({
         data-locale="en-GB"
         data-template-id={TEMPLATE_ID}
         data-businessunit-id={BUSINESS_UNIT_ID}
-        data-style-height="24px"
+        data-style-height="52px"
         data-style-width="100%"
         data-theme={theme}
       >
         <a href="https://uk.trustpilot.com/review/wickettravel.com" target="_blank" rel="noopener noreferrer">
-          Trustpilot
+          Review us on Trustpilot
         </a>
       </div>
     </>

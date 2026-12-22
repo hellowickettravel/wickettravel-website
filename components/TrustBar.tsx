@@ -1,16 +1,13 @@
 /* Server component: with the scroll-reveal wrappers gone this section holds no
    state, no hooks and no client-only APIs, so it ships no JS of its own. */
 import { ShieldCheck } from "lucide-react";
-import { BUSINESS } from "@/lib/seo";
 import { COMPANY } from "@/lib/legal";
 
 /* Every figure here can be checked by a visitor: the IATA TIDS code, the
-   Companies House number, the live Trustpilot score and the WhatsApp line.
+   Companies House number, the price promise and the WhatsApp line. No
+   Trustpilot score: Trustpilot asked us to remove it (components/Reviews.tsx).
    The old "2M+ travelers", "60+ airlines" and "120+ countries" figures were
    removed (website audit, 5 Nov 2026): nothing on record backs them up. */
-const TRUSTPILOT_URL =
-  BUSINESS.sameAs.find((u) => u.includes("trustpilot.com")) ??
-  "https://www.trustpilot.com/review/wickettravel.com";
 
 const STATS: { value: string; label: string; href?: string }[] = [
   { value: "IATA", label: `TIDS registered · ${COMPANY.iataTids}` },
@@ -19,11 +16,7 @@ const STATS: { value: string; label: string; href?: string }[] = [
     label: `Companies House · No. ${COMPANY.number}`,
     href: COMPANY.companiesHouseUrl,
   },
-  {
-    value: `${BUSINESS.ratingValue}★`,
-    label: "Rated Excellent on Trustpilot",
-    href: TRUSTPILOT_URL,
-  },
+  { value: "1 price", label: "Total agreed before you pay" },
   { value: "24/7", label: "On WhatsApp" },
 ];
 
